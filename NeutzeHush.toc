@@ -9,5 +9,7 @@
 ## Dependencies: NeutzePantry
 ## X-Part-Of: Neutze's
 ## SavedVariables: NeutzeHushDB
+## X-Website: https://github.com/neutze/wow-neutze-hush
+## X-License: MIT
 
 NeutzeHush.lua
