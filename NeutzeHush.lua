@@ -131,7 +131,9 @@ local function Install()
     if event == "UI_ERROR_MESSAGE" then
       local msg = (type(a) == "string") and a or b    -- 1.12-style (message) or (messageType, message)
       NH.last = msg
-      if NH.ShouldHide(msg) then
+      -- fails open: if the filter itself errors, the message shows as usual (review, 2026-11-29)
+      local ok, hide = pcall(NH.ShouldHide, msg)
+      if ok and hide then
         NH.counts[msg] = (NH.counts[msg] or 0) + 1
         return
       end
@@ -260,7 +262,7 @@ panel:SetScript("OnShow", function(self)
   BuildExtras(); Refresh()
 end)
 
--- options page under Neutze's Pantry (Options > AddOns > Neutze's Pantry > Neutze's Hush)
+-- options page under Neutze's (Options > AddOns > Neutze's > Neutze's Hush)
 local OpenPanel = NeutzePantry.AddSubPage(panel)
 
 -- ---------- /hush ----------
