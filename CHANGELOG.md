@@ -1,6 +1,8 @@
 # Changelog
 
 ## v0.1.0 — 2026-11-30
+- Its checkboxes use the standard template.
+- For WoW Forever only: the TOC lists Interface 16001 (Classic Era's 11509 is gone).
 - If the message filter ever fails, the error is shown instead of lost.
 - Every Neutze add-on now sits in one group and one category (**Neutze's**) in the AddOns list.
 - First release: hides the red error messages that only repeat what you know ("Not enough mana", "Another action is in progress", "That is already being used", "Out of range", "Ability is not ready yet", "Must be in Battle Stance", ...). A hidden error is silent too.

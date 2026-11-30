@@ -172,7 +172,7 @@ local function Label(cb, text)
 end
 
 local function Check(parent, anchor, x, y, text, onClick, tip)
-  local cb = CreateFrame("CheckButton", nil, parent, "InterfaceOptionsCheckButtonTemplate")
+  local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
   cb:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", x, y)
   Label(cb, text)
   cb:SetScript("OnClick", function(self) onClick(self:GetChecked() and true or false); Refresh() end)
