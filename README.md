@@ -17,7 +17,7 @@ Spamming a wand, a stance switch or an ability that isn't ready fills the middle
 ## Install
 CurseForge app, or download `NeutzeHush-v0.0.1.zip` from [Releases](https://github.com/neutze/wow-neutze-hush/releases) into `World of Warcraft/_forever_/Interface/AddOns/`.
 
-Part of the **Neutze's** suite: [Pantry](https://github.com/neutze/wow-neutze-pantry) · [Companion](https://github.com/neutze/wow-neutze-companion) · [Stable](https://github.com/neutze/wow-neutze-stable) · [Macros](https://github.com/neutze/wow-neutze-macros)
+Part of the **Neutze's** suite: [Pantry](https://github.com/neutze/wow-neutze-pantry) · [Companion](https://github.com/neutze/wow-neutze-companion) · [Stable](https://github.com/neutze/wow-neutze-stable)
 
 ## License
 MIT
