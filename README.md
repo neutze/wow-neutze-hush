@@ -12,16 +12,16 @@ Spamming a wand, a stance switch or an ability that isn't ready fills the middle
 - `/hush last` right after an error hides exactly that one (or shows it again). `/hush on`, `/hush off`, `/hush stats` (what was hidden this session), `/hush reset`.
 - Options: Options > AddOns > Neutze's > Neutze's Hush, or `/hush`. Tick each message on or off, and mute the error voice for every error.
 - **Requires [Neutze's Core](https://github.com/neutze/wow-neutze-core)** (folder `NeutzePantry`; the CurseForge app installs it with this one). This add-on's options page sits under Neutze's.
-- Matches the game's own text, so it works in every client language.
+- Matches the game's own error texts, so it works in any client language. The one exception is "That is already being used", which it only recognizes on an English client.
 
 ## Install
-CurseForge app, or download `NeutzeHush-v0.0.1.zip` from [Releases](https://github.com/neutze/wow-neutze-hush/releases) into `World of Warcraft/_forever_/Interface/AddOns/`.
+CurseForge app, or download `NeutzeHush-v0.1.0.zip` from [Releases](https://github.com/neutze/wow-neutze-hush/releases) into `World of Warcraft/_forever_/Interface/AddOns/`.
 
 Part of the **Neutze's** suite: [Pantry](https://github.com/neutze/wow-neutze-pantry) · [Companion](https://github.com/neutze/wow-neutze-companion) · [Stable](https://github.com/neutze/wow-neutze-stable)
 
 ## Feedback and wishes
 
-Feedback, ideas and wishes are very welcome. Leave a comment on the add-on's CurseForge page or open an issue on GitHub; every one is read and helps make the next version better.
+Feedback and wishes are welcome. Leave a comment on the add-on's CurseForge page or open an issue on GitHub. I read every one, and they decide what goes into the next version.
 
 ## License
 MIT
