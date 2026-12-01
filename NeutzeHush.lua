@@ -5,6 +5,8 @@
 NeutzeHush = NeutzeHush or {}
 local NH = NeutzeHush
 local PREFIX = "|cff66ccffNeutze's Hush|r: "
+local _, ns = ...
+local L = ns.L
 
 -- The list. key = the game's global string (so it matches in every language),
 -- text = the English text, used when the client has no such global.
@@ -198,13 +200,13 @@ local function Build(self)
   local sub = c:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
   sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -6)
   sub:SetWidth(570); sub:SetJustifyH("LEFT")
-  sub:SetText("Ticked messages are hidden, and stay silent too. Errors that aren't listed always show. Type /hush last right after an error to hide (or show) exactly that one.")
+  sub:SetText(L["Ticked messages are hidden, and stay silent too. Errors that aren't listed always show. Type /hush last right after an error to hide (or show) exactly that one."])
 
-  local master = Check(c, sub, -2, -10, "Hide the ticked error messages", function(on) DB().enabled = on end)
+  local master = Check(c, sub, -2, -10, L["Hide the ticked error messages"], function(on) DB().enabled = on end)
   master.getter = function() return DB().enabled end
-  local voice = Check(c, master, 0, -2, "Mute the error voice for every error (game setting \"Error speech\")",
+  local voice = Check(c, master, 0, -2, L["Mute the error voice for every error (game setting \"Error speech\")"],
                       function(on) NH.SetVoiceMuted(on) end,
-                      "Hidden errors are always silent. This also silences the ones that still show.")
+                      L["Hidden errors are always silent. This also silences the ones that still show."])
   voice.getter = NH.VoiceMuted
 
   local anchor = voice
@@ -213,7 +215,7 @@ local function Build(self)
     if e.group then
       local g = c:CreateFontString(nil, "ARTWORK", "GameFontNormal")
       g:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", anchor == voice and 2 or (anchor.isHeader and 0 or -18), -12)
-      g:SetText(e.group)
+      g:SetText(L[e.group])
       g.isHeader = true
       anchor = g; h = h + 26
     elseif e.key then
@@ -227,7 +229,7 @@ local function Build(self)
   -- errors you hid by hand with /hush last
   local extraHeader = c:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   extraHeader:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", anchor.isHeader and 0 or -18, -12)
-  extraHeader:SetText("Hidden with /hush last")
+  extraHeader:SetText(L["Hidden with /hush last"])
   extraHeader.isHeader = true
   panel.extraHeader, panel.content, panel.baseHeight = extraHeader, c, h + 30
   panel.extraChecks = {}
@@ -254,7 +256,7 @@ local function BuildExtras()
   if not panel.none then
     panel.none = c:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     panel.none:SetPoint("TOPLEFT", panel.extraHeader, "BOTTOMLEFT", 18, -6)
-    panel.none:SetText("None yet.")
+    panel.none:SetText(L["None yet."])
   end
   if n == 0 then panel.none:Show() else panel.none:Hide() end
   c:SetHeight(panel.baseHeight + math.max(1, n) * 26 + 40)
@@ -276,30 +278,30 @@ SlashCmdList.NEUTZEHUSH = function(msg)
   local d = DB()
   if word == "on" or word == "off" then
     d.enabled = (word == "on")
-    print(PREFIX .. (d.enabled and "hiding the ticked error messages." or "off: every error message shows."))
+    print(PREFIX .. (d.enabled and L["hiding the ticked error messages."] or L["off: every error message shows."]))
   elseif word == "last" then
     local m = NH.last
-    if not m then print(PREFIX .. "no error message yet this session."); return end
+    if not m then print(PREFIX .. L["no error message yet this session."]); return end
     for _, e in ipairs(NH.LIST) do
       if e.key and Norm(NH.Text(e)) == Norm(m) then
         NH.SetHidden(e, not NH.IsHidden(e))
-        print(PREFIX .. "\"" .. m .. "\" is now " .. (NH.IsHidden(e) and "hidden." or "shown."))
+        print(PREFIX .. (NH.IsHidden(e) and L["\"%s\" is now hidden."] or L["\"%s\" is now shown."]):format(m))
         return
       end
     end
     d.extra[m] = (not d.extra[m]) or nil
     NH.Rebuild()
-    print(PREFIX .. "\"" .. m .. "\" is now " .. (d.extra[m] and "hidden." or "shown."))
+    print(PREFIX .. (d.extra[m] and L["\"%s\" is now hidden."] or L["\"%s\" is now shown."]):format(m))
   elseif word == "stats" then
     local any = false
     for m, n in pairs(NH.counts) do print(string.format("  %dx  %s", n, m)); any = true end
-    print(PREFIX .. (any and "hidden this session (above)." or "nothing hidden yet this session."))
+    print(PREFIX .. (any and L["hidden this session (above)."] or L["nothing hidden yet this session."]))
   elseif word == "reset" then
     d.hide, d.extra = {}, {}
     NH.Rebuild()
-    print(PREFIX .. "back to the default list.")
+    print(PREFIX .. L["back to the default list."])
   elseif word == "help" or word == "?" then
-    print(PREFIX .. "/hush (options)  /hush on|off  /hush last (hide or show the last error)  /hush stats  /hush reset")
+    print(PREFIX .. L["/hush (options)  /hush on|off  /hush last (hide or show the last error)  /hush stats  /hush reset"])
   else
     OpenPanel()
   end
