@@ -127,18 +127,21 @@ local function Install()
   local orig = UIErrorsFrame:GetScript("OnEvent")
   if not orig then return end
   NH.installed = true
-  UIErrorsFrame:SetScript("OnEvent", function(self, event, a, b, ...)
-    if event == "UI_ERROR_MESSAGE" then
-      local msg = (type(a) == "string") and a or b    -- 1.12-style (message) or (messageType, message)
-      NH.last = msg
-      -- fails open: if the filter itself errors, the message shows as usual
-      local ok, hide = pcall(NH.ShouldHide, msg)
-      if ok and hide then
-        NH.counts[msg] = (NH.counts[msg] or 0) + 1
-        return
-      end
+  -- The game's own handler stays untouched: Hush takes the error event off the frame and hands on, from its own
+  -- frame, every error that is not hidden. (Replacing the handler would make the whole frame the add-on's.)
+  UIErrorsFrame:UnregisterEvent("UI_ERROR_MESSAGE")
+  local relay = CreateFrame("Frame")
+  relay:RegisterEvent("UI_ERROR_MESSAGE")
+  relay:SetScript("OnEvent", function(_, event, a, b, ...)
+    local msg = (type(a) == "string") and a or b    -- 1.12-style (message) or (messageType, message)
+    NH.last = msg
+    -- fails open: if the filter itself errors, the message shows as usual
+    local ok, hide = pcall(NH.ShouldHide, msg)
+    if ok and hide then
+      NH.counts[msg] = (NH.counts[msg] or 0) + 1
+      return
     end
-    return orig(self, event, a, b, ...)
+    return orig(UIErrorsFrame, event, a, b, ...)
   end)
 end
 

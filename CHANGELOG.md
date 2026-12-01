@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.1.1 — 2026-12-01
+- Fixed: Hush no longer replaces the game's own error handler; it listens for the error itself and passes on what is not hidden. Nothing changes in what you see.
 - Fixed: code comments cleaned up; nothing changes in the game.
 
 ## v0.1.0 — 2026-11-30
